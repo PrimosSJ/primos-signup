@@ -10,6 +10,8 @@ import { api } from '../api'
 export default function Form({fullname}) {
   const store = useStore()
 
+  const [success, set_success] = useState(false)
+
   const name = useRef(null)
   const [error_name, set_error_name] = useState(false)
   const [rol, set_rol] = useState(null)
@@ -48,12 +50,18 @@ export default function Form({fullname}) {
       return; 
     }
 
-    // Código original:
-    event.target.disabled = true
-    console.log(store.form)
+
+    event.target.disabled = true;
     api.post('/register', {...store.form, mail: store.form.mail.join('@')})
-      .then( () => window.location.reload() )
-      .then( r => console.log('submitted') )
+      .then(() => {
+        set_success(true); // Mostramos el mensaje de éxito
+        setTimeout(() => {
+          window.location.reload(); // Recargamos después de 3 segundos
+        }, 3000);
+      })
+      .catch(error => {
+        event.target.disabled = false;
+      });
   }
   
 
@@ -163,6 +171,14 @@ export default function Form({fullname}) {
           {error_password[1]}
         </div>
       }
+
+      {/* AQUÍ VA EL MENSAJE DE ÉXITO */}
+      {success && (
+        <div className="text-sm text-center font-bold text-white bg-green-600 rounded-xl px-4 py-3">
+          ¡Registro completado exitosamente! Redirigiendo...
+        </div>
+      )}
+
       <div className="flex gap-5">
         {store.phase > 0 &&
           <button
