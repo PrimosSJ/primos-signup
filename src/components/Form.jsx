@@ -39,6 +39,16 @@ export default function Form({fullname}) {
   }
 
   function register(event) {
+    // 1. Cuenta cuántos bloques 'true' hay en el desire_schedule
+    const selectedBlocks = store.form.desire_schedule.filter(Boolean).length;
+    
+    // 2. Si son menos de 6, detiene el proceso y avisa al usuario
+    if (selectedBlocks < 6) {
+      alert("Por favor, selecciona al menos 6 bloques en tu horario deseado.");
+      return; 
+    }
+
+    // Código original:
     event.target.disabled = true
     console.log(store.form)
     api.post('/register', {...store.form, mail: store.form.mail.join('@')})
@@ -46,6 +56,7 @@ export default function Form({fullname}) {
       .then( r => console.log('submitted') )
   }
   
+
   async function get_schedule(event) {    
     if (name.current.value == null || rol == null || error_rol)
       return
