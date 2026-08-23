@@ -100,7 +100,7 @@ export default function Form({fullname}) {
 
 
   return (
-    <div className="flex flex-col bg-lightblack h-full p-10 gap-5 rounded-xl shadow-md w-1/4 min-w-[455px]">
+    <div className="flex flex-col bg-lightblack h-full p-10 gap-5 rounded-xl shadow-md w-full md:w-1/4 md:min-w-[455px] mb-6">
       <span className="font-bold text-2xl">
         Ingresa tus datos
       </span>

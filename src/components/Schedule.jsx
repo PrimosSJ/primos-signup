@@ -33,13 +33,13 @@ export default function Schedule() {
   }, [])
 
   return (
-    <div className="flex flex-col bg-lightblack h-full p-10 gap-5 rounded-xl shadow-md w-1/2">
+    <div className="flex flex-col bg-lightblack h-full p-10 gap-5 rounded-xl shadow-md w-full md:w-1/2">
       <span className="font-bold text-2xl">
         Rellena tu horario
       </span>
 
-      <div className="flex gap-x-4 justify-between items-center">
-        <span className="flex items-center text-gray">
+      <div className="flex gap-x-4 w-fit w-auto justify-normal justify-between items-center flex-col md:flex-row">
+        <span className="flex text-gray">
           <CircleOne
             size="1.5rem"
             fill="var(--gray)"
@@ -47,12 +47,14 @@ export default function Schedule() {
           &ensp;Importa tu horario
         </span>
 
-        <Arrow
-          size="1rem"
-          fill="var(--gray)"
-        />
+	    <span className="rotate-90 md:rotate-0">
+	      <Arrow
+	    	size="1rem"
+	    	fill="var(--gray)"
+	      />
+	    </span>
 
-        <span className={`flex items-center ${store.phase != 1? "text-gray": ""}`}>
+        <span className={`flex ${store.phase != 1? "text-gray": ""}`}>
           <CircleTwo
             size="1.5rem"
             fill={`var(${store.phase == 1? "--blue": "--gray"})`}
@@ -60,11 +62,14 @@ export default function Schedule() {
           &ensp;Ajusta tu disponibilidad
         </span>
 
-        <Arrow
-          size="1rem"
-          fill="var(--gray)"
-        />
-        <span className={`flex items-center ${store.phase != 2? "text-gray": ""}`}>
+	    <span className="rotate-90 md:rotate-0">
+	      <Arrow
+	    	size="1rem"
+	    	fill="var(--gray)"
+	      />
+	    </span>
+
+        <span className={`flex ${store.phase != 2? "text-gray": ""}`}>
           <CircleThree
             size="1.5em"
             fill={`var(${store.phase == 2? "--blue": "--gray"})`}
@@ -74,7 +79,7 @@ export default function Schedule() {
       </div>
 
 
-      <div className='grid w-full grid-flow-col grid-cols-[max-content_repeat(5,_1fr)] grid-rows-[auto_repeat(9,_1fr)] rounded-xl border-2 border-solid border-blue overflow-hidden '>
+      <div className='grid w-full grid-flow-col grid-cols-[max-content_repeat(5,_1fr)] grid-rows-[auto_repeat(9,_1fr)] rounded-xl border-2 border-solid border-blue overflow-scroll'>
         <span />
         {[...Array(4).keys()].map(i => (
           <span key={i} className='row-divisor text-right font-bold px-4 py-2'>

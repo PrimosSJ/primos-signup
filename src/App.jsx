@@ -44,7 +44,7 @@ function Content() {
 
   if (graphData)
     return (
-      <main className="flex flex-wrap justify-evenly items-stretch min-h-screen bg-black p-24">
+      <main className="flex flex-col md:flex-row md:flex-wrap justify-evenly items-stretch min-h-screen bg-black p-12 md:p-24">
         <Form 
           fullname={graphData.displayName}
         />
