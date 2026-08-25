@@ -19,7 +19,7 @@ export default function Form({fullname}) {
   const nick = useRef(null)
   const [warn_nick, set_warn_nick] = useState(false)
   const siga_password = useRef(null)
-  const [error_password, set_error_password] = useState([false, ''])
+  const [error, set_error] = useState([false, ''])
 
   function handle_rol(event) {
     let value = event.target.value.slice(0, 11).toLowerCase()
@@ -87,13 +87,8 @@ export default function Form({fullname}) {
         store.next_phase()
       })
       .catch(error => {
-        if (!error_password[0] && error.response.status == 400)
-          set_error_password([true, error.body.detail])
-        else {
-          store.set_booked_schedule(Array(40).fill(false))
-          store.update_form(form)
-          store.next_phase()
-        }
+        if (!error[0])
+          set_error([true, error.body.detail])
       })
     event.target.disabled = false
   }
@@ -166,9 +161,9 @@ export default function Form({fullname}) {
         }
       </Input>
       
-      {store.phase == 0 && error_password[0] &&
+      {store.phase == 0 && error[0] &&
         <div className="text-sm text-justify bg-darkred rounded-xl border-2 border-solid border-red px-4 py-2">
-          {error_password[1]}
+          {error[1]}
         </div>
       }
 
