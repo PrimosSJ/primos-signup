@@ -77,7 +77,7 @@ export default function Form({fullname}) {
     }
     const form = {
       name: name.current.value,
-      rol: rol.slice(0, 9) + (rol[10] === 'k'? 0: rol[10]),
+      rol: rol,
       nick: nick.current.value,
     }
     await api.post('/schedule', data)
