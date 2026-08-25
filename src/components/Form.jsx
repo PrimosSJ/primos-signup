@@ -3,6 +3,7 @@ import {
   useRef,
 } from 'react'
 import Input from './Input'
+import CheckBox from './CheckBox'
 
 import { useStore } from '../store'
 import { api } from '../api'
@@ -20,6 +21,8 @@ export default function Form({fullname}) {
   const [warn_nick, set_warn_nick] = useState(false)
   const siga_password = useRef(null)
   const [error, set_error] = useState([false, ''])
+  const newPrimo = useRef(null)
+  const coordinatorPrimo = useRef(null)
 
   function handle_rol(event) {
     let value = event.target.value.slice(0, 11).toLowerCase()
@@ -79,6 +82,8 @@ export default function Form({fullname}) {
       name: name.current.value,
       rol: rol,
       nick: nick.current.value,
+	  new: newPrimo.current.checked,
+	  coordinator: coordinatorPrimo.current.checked,
     }
     await api.post('/schedule', data)
       .then(response => {
@@ -160,6 +165,35 @@ export default function Form({fullname}) {
           </div>
         }
       </Input>
+
+      <CheckBox
+        ref={newPrimo}
+        disabled={store.phase > 0}
+        label="Soy prim@ nuevo"
+        type='checkbox'
+      >
+        {store.phase == 0 &&
+          <div className="text-sm text-justify bg-darkblue rounded-xl border-2 border-solid border-blue px-4 py-2">
+			Si llegaste este semestre y aún no te han hecho inducción, marca la opción para
+			que al asignar horarios, nos aseguremos que no quedes solo en el turno.
+          </div>
+        }
+      </CheckBox>
+      
+      <CheckBox
+        ref={coordinatorPrimo}
+        disabled={store.phase > 0}
+        label="Soy prim@ coordinador"
+        type='checkbox'
+      >
+        {store.phase == 0 &&
+          <div className="text-sm text-justify bg-darkblue rounded-xl border-2 border-solid border-blue px-4 py-2">
+			Si te nominaron como coordinador, marca esto para que al actualzar los horarios
+			en la plataforma, no te quedes sin permisos de admin. Caso contrario (si no lo
+			marcas cuando debes o lo haces cuando NO debes): <span className='text-yellow font-bold'>BAN</span>.
+          </div>
+        }
+      </CheckBox>
       
       {store.phase == 0 && error[0] &&
         <div className="text-sm text-justify bg-darkred rounded-xl border-2 border-solid border-red px-4 py-2">
