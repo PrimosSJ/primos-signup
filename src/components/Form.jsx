@@ -44,12 +44,19 @@ export default function Form({fullname}) {
   }
 
   function register(event) {
-    // 1. Cuenta cuántos bloques 'true' hay en el desire_schedule
-    const selectedBlocks = store.form.desire_schedule.filter(Boolean).length;
-    
-    // 2. Si son menos de 6, detiene el proceso y avisa al usuario
-    if (selectedBlocks < 6) {
-      alert("Por favor, selecciona al menos 6 bloques en tu horario deseado.");
+	// Los bloques con índice divisible por 8 son los 15-16 y los divisibles
+	// por 9 son los 1-2. Ambos no se consideran, por lo que los marcamos 
+	// como falsos.
+	
+    const bookedBlocks = store.form.bussy_schedule.map(
+		(block, i) =>
+			(i % 9 == 0 || (i + 1) % 9 == 0) ? false : !block)
+		.filter(Boolean).length;
+	
+    // Si la diferencia entre los bloques ocupados y los totales considerados
+	// es menor a 6, entonces se alerta al usuario.
+    if (bookedBlocks < 6) {
+      alert("Debes tener por lo menos 6 bloques libres para continuar. No operamos los 1-2 y 15-16, por lo que no cuentan.");
       return; 
     }
 
