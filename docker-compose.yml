@@ -1,8 +1,8 @@
-services: 
-  app: 
+services:
+  app:
     build: .
     image: primos-signup
     container_name: primos-signup
-    ports: 
-      - 8003:3000
+    ports:
+      - 8003:80
     restart: unless-stopped
